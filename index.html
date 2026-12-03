@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Léonie Théberge — Portfolio · trois prototypes</title>
+  <meta name="description" content="Trois prototypes pour le portfolio de Léonie Théberge : minimaliste, expérientiel en 3D et ludique. / Three prototypes for Léonie Théberge’s portfolio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="sites/shared/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="sites/shared/fonts/Graphik-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="sites/shared/css/brand.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { --ink: var(--lt-black); --paper: var(--lt-white); --grey: #767676; --pad: clamp(16px, 2.2vw, 32px); }
+    html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font: 400 16px/1.45 var(--lt-sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--lt-mustard); outline-offset: 4px; }
+    html[data-lang="fr"] [lang="en"], html[data-lang="en"] [lang="fr"] { display: none; }
+
+    .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: var(--pad); font-weight: 500; font-size: 15px; }
+    .mark { width: 26px; line-height: 0; }
+    .mark svg { display: block; width: 100%; height: auto; }
+    .lang { position: relative; padding: 2px 0; }
+    .lang::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .28s cubic-bezier(.22, .7, .2, 1); }
+    .lang:hover::after { transform: scaleX(1); }
+
+    .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: end; padding: clamp(8px, 2vh, 28px) var(--pad) clamp(24px, 5vh, 56px); }
+    h1 { margin: 0; font-weight: 800; font-size: clamp(54px, 8.2vw, 150px); line-height: .95; letter-spacing: -.02em; }
+    h1 span { display: block; white-space: nowrap; }
+    h1 span + span { padding-left: .55em; }
+    .lead { max-width: 34ch; margin: 0 0 .5em; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.32; font-weight: 500; letter-spacing: -.005em; text-wrap: pretty; }
+    .eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--grey); }
+
+    .versions { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+    .version { position: relative; display: flex; flex-direction: column; gap: 16px; padding: var(--pad); text-decoration: none; border-right: 1px solid var(--ink); transition: background .35s ease; }
+    .version:last-child { border-right: 0; }
+    .version .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .letter { font-weight: 800; font-size: clamp(40px, 4.6vw, 76px); line-height: .9; letter-spacing: -.03em; }
+    .kind { font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--grey); text-align: right; }
+    .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--ink); background: #f3f3f3; transition: transform .5s cubic-bezier(.22, .7, .2, 1); }
+    .version h2 { margin: 4px 0 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+    .version p { margin: 0; max-width: 40ch; font-size: 15px; line-height: 1.4; text-wrap: pretty; }
+    .go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; }
+    .go svg { transition: transform .3s cubic-bezier(.22, .7, .2, 1); }
+    .version:hover .go svg, .version:focus-visible .go svg { transform: translateX(6px); }
+    .version:hover .shot { transform: translateY(-4px); }
+    .version.a:hover { background: #f4f4f2; }
+    .version.b:hover { background: color-mix(in srgb, var(--lt-sand) 45%, white); }
+    .version.c:hover { background: var(--lt-pink); }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 14px var(--pad); border-top: 1px solid var(--ink); font-size: 12px; color: var(--grey); }
+    footer p { margin: 0; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      h1 { font-size: clamp(54px, 17vw, 150px); }
+      .versions { grid-template-columns: 1fr; }
+      .version { border-right: 0; border-bottom: 1px solid var(--ink); }
+      .version:last-child { border-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+  <script>
+    // Français par défaut ; même mécanique que les prototypes (?lang=en ou choix mémorisé).
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), s = null;
+      try { s = localStorage.getItem('lt-lang'); } catch (e) {}
+      var l = q === 'en' || q === 'fr' ? q : s === 'en' ? 'en' : 'fr';
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = l === 'en' ? 'en-CA' : 'fr-CA';
+      if (l === 'en') document.title = 'Léonie Théberge — Portfolio · three prototypes';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="./" aria-label="Léonie Théberge">
+      <svg viewBox="0 0 445 612" aria-hidden="true"><path fill="currentColor" d="M0 0h81v222h108v63H0zM216 327h229v63h-74v222h-82V390h-73z"/></svg>
+    </a>
+    <button type="button" class="lang" id="lang" aria-label="Switch to English / Passer au français"><span lang="fr">EN</span><span lang="en">FR</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 aria-label="Léonie Théberge"><span>Léonie</span><span>Théberge</span></h1>
+      <div>
+        <p class="eyebrow"><span lang="fr">Portfolio — trois prototypes</span><span lang="en">Portfolio — three prototypes</span></p>
+        <p class="lead" lang="fr">Trois directions pour le site de Léonie Théberge, scénographe, designer d’expositions, designer de produits et artiste. Le contenu est le même ; l’expérience change.</p>
+        <p class="lead" lang="en">Three directions for the website of Léonie Théberge, scenographer, exhibition designer, product designer and artist. The content is the same; the experience changes.</p>
+      </div>
+    </section>
+
+    <nav class="versions" aria-label="Prototypes">
+      <a class="version a" href="sites/version_a/">
+        <div class="head"><span class="letter">A</span><span class="kind"><span lang="fr">Minimaliste<br>professionnel</span><span lang="en">Professional<br>minimalist</span></span></div>
+        <img class="shot" src="sites/shared/img/previews/version_a.webp" width="1280" height="800" alt="" loading="lazy">
+        <h2><span lang="fr">L’index</span><span lang="en">The index</span></h2>
+        <p lang="fr">Une grille sobre, une typographie nette et les projets au premier plan. On trouve, on lit, on contacte.</p>
+        <p lang="en">A quiet grid, crisp typography and the projects up front. Find, read, get in touch.</p>
+        <span class="go"><span lang="fr">Ouvrir le prototype A</span><span lang="en">Open prototype A</span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+      <a class="version b" href="sites/version_b/">
+        <div class="head"><span class="letter">B</span><span class="kind"><span lang="fr">Expérientiel<br>en 3D</span><span lang="en">3D<br>experience</span></span></div>
+        <img class="shot" src="sites/shared/img/previews/version_b.webp" width="1280" height="800" alt="" loading="lazy">
+        <h2><span lang="fr">Le mur-parcours</span><span lang="en">The gallery wall</span></h2>
+        <p lang="fr">Le portfolio devient une exposition : on longe un mur dessiné au trait et les projets s’y accrochent, salle après salle.</p>
+        <p lang="en">The portfolio becomes an exhibition: walk along a line-drawn wall where the projects hang, room after room.</p>
+        <span class="go"><span lang="fr">Ouvrir le prototype B</span><span lang="en">Open prototype B</span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+      <a class="version c" href="sites/version_c/">
+        <div class="head"><span class="letter">C</span><span class="kind"><span lang="fr">Assez<br>ludique</span><span lang="en">Rather<br>playful</span></span></div>
+        <img class="shot" src="sites/shared/img/previews/version_c.webp" width="1280" height="800" alt="" loading="lazy">
+        <h2><span lang="fr">La table de travail</span><span lang="en">The work table</span></h2>
+        <p lang="fr">Des projets en désordre qu’on déplace, empile et range, de la couleur et un trait de crayon. Le sérieux du travail, sans se prendre au sérieux.</p>
+        <p lang="en">Projects in a happy mess to drag, stack and tidy, with colour and a pencil line. Serious work that doesn’t take itself too seriously.</p>
+        <span class="go"><span lang="fr">Ouvrir le prototype C</span><span lang="en">Open prototype C</span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    <p lang="fr">Prototypes de travail — textes, traductions et sélection d’images à valider.</p>
+    <p lang="en">Working prototypes — copy, translations and image selection to be validated.</p>
+    <p><a href="mailto:leonietheberge@gmail.com">leonietheberge@gmail.com</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('lang').addEventListener('click', function () {
+      var l = document.documentElement.dataset.lang === 'en' ? 'fr' : 'en';
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = l === 'en' ? 'en-CA' : 'fr-CA';
+      document.title = 'Léonie Théberge — Portfolio · ' + (l === 'en' ? 'three prototypes' : 'trois prototypes');
+      try { localStorage.setItem('lt-lang', l); } catch (e) {}
+      this.setAttribute('aria-label', l === 'en' ? 'Passer au français' : 'Switch to English');
+    });
+  </script>
+</body>
+</html>

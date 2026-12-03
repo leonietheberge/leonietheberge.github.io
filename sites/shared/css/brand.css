@@ -1,0 +1,37 @@
+/* ------------------------------------------------------------------
+   Marque Léonie Théberge — polices et couleurs partagées par les
+   trois prototypes. Sources : brand/fonts (Graphik, Lyon) et
+   brand/CarteAffaires.indd (nuancier).
+   NOTE LICENCE : Graphik et Lyon sont des polices commerciales
+   (Commercial Type). Vérifier la licence web avant la mise en ligne
+   publique ; pour s'en passer, supprimer les @font-face ci-dessous :
+   les piles de secours prennent le relais.
+   ------------------------------------------------------------------ */
+@font-face { font-family: "Graphik"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Light.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/Graphik-RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Semibold.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Black.woff2") format("woff2"); }
+@font-face { font-family: "Graphik"; font-weight: 900; font-style: normal; font-display: swap; src: url("../fonts/Graphik-Super.woff2") format("woff2"); }
+@font-face { font-family: "Lyon Display"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/LyonDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Lyon Display"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/LyonDisplay-RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "Lyon Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/LyonText-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Lyon Text"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/LyonText-RegularItalic.woff2") format("woff2"); }
+
+:root {
+  /* piles typographiques */
+  --lt-sans: "Graphik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --lt-serif: "Lyon Text", "Iowan Old Style", "Times New Roman", Times, serif;
+  --lt-display-serif: "Lyon Display", "Lyon Text", "Times New Roman", Times, serif;
+
+  /* nuancier de la carte d'affaires */
+  --lt-black: #0b0b0b;
+  --lt-white: #ffffff;
+  --lt-sand: #dccfa3;      /* C16 M17 Y52 K2  — fond de la carte */
+  --lt-mustard: #d69e3d;   /* C13 M37 Y89 K3  — texte de la carte */
+  --lt-pink: #f1dce8;      /* C4  M16 Y2  K0 */
+  --lt-magenta: #d5347f;   /* C11 M91 Y19 K0 */
+  --lt-vermilion: #da4a27; /* C10 M86 Y99 K1 */
+}

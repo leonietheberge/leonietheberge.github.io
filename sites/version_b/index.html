@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Léonie Théberge — Scénographe, designer d’expositions, designer de produits, artiste</title>
+  <meta name="description" content="Portfolio de Léonie Théberge, scénographe et designer d’expositions à Québec — une exposition à visiter en 3D. / Portfolio of Léonie Théberge, scenographer and exhibition designer — an exhibition to walk through.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../shared/fonts/Graphik-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/Graphik-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/css/brand.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="track" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="mark" id="mark" href="./">
+      <svg viewBox="0 0 445 612" aria-hidden="true"><path fill="currentColor" d="M0 0h81v222h108v63H0zM216 327h229v63h-74v222h-82V390h-73z"/></svg>
+    </a>
+    <nav class="rooms" id="rooms" aria-label="Salles"></nav>
+    <div class="tools">
+      <button type="button" id="btn-index" aria-expanded="false" aria-controls="index">Index</button>
+      <button type="button" id="btn-lang">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro" id="intro"></div>
+    <div class="where" id="where" aria-live="polite"></div>
+    <div id="tags"></div>
+    <nav class="plan" id="plan"></nav>
+
+    <aside class="cartel" id="cartel" role="dialog" aria-labelledby="cartel-title" hidden>
+      <div class="cartel-bar">
+        <span class="cartel-no" id="cartel-no"></span>
+        <span class="cartel-btns">
+          <button type="button" data-act="prev" class="flip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" data-act="next"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" data-act="close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </span>
+      </div>
+      <div class="cartel-body" id="cartel-body" tabindex="-1"></div>
+    </aside>
+
+    <div class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="index-title" hidden>
+      <button type="button" class="index-close" data-act="close-index"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="index-body" id="index-body"></div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden></div>
+  </main>
+
+  <div class="loader" id="loader" role="status">
+    <svg class="loader-mark" viewBox="0 0 445 612" aria-hidden="true"><path fill="currentColor" d="M0 0h81v222h108v63H0zM216 327h229v63h-74v222h-82V390h-73z"/></svg>
+    <p><span lang="fr">Accrochage en cours</span> <span class="sep">/</span> <span lang="en">Hanging in progress</span></p>
+    <p class="pct" id="loader-pct">00 %</p>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>Léonie Théberge</strong> — scénographe, designer d’expositions, designer de produits et artiste.</p>
+      <p>Cette version du site est une visite en 3D et nécessite JavaScript. / This version of the site is a 3D visit and requires JavaScript.</p>
+      <p><a href="mailto:leonietheberge@gmail.com">leonietheberge@gmail.com</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="../shared/js/proto-switch.js"></script>
+</body>
+</html>

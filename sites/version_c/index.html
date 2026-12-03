@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr-CA" data-mood="sable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Léonie Théberge — scénographe, designer d’expositions, designer de produits, artiste</title>
+  <meta name="description" content="Portfolio de Léonie Théberge — scénographe, designer d’expositions, designer de produits et artiste. Québec, Canada.">
+  <meta name="theme-color" content="#dccfa3">
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../shared/fonts/Graphik-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/Graphik-Super.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/css/brand.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* humeur mémorisée : appliquée avant le premier rendu pour éviter un flash de couleur */
+    try { var m = localStorage.getItem('lt-c-mood'); if (m) document.documentElement.dataset.mood = m; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#projets">Aller aux projets</a>
+  <div id="app"></div>
+  <noscript>
+    <div class="noscript">
+      <h1>Léonie Théberge</h1>
+      <p>Scénographe · Designer d’expositions · Designer de produits · Artiste — Québec, Canada.</p>
+      <p>Ce prototype a besoin de JavaScript pour s’afficher. / This prototype needs JavaScript to run.</p>
+      <p><a href="mailto:leonietheberge@gmail.com">leonietheberge@gmail.com</a></p>
+    </div>
+  </noscript>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="../shared/js/proto-switch.js"></script>
+</body>
+</html>
