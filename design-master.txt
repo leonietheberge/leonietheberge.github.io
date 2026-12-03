@@ -1,1 +1,16 @@
 Je veux faire 3 alternatives de siteweb, l'un minimaliste professionnel, l'autre expérientiel en 3D et le troisième assez ludique 
+
+
+Visite les liens dans inspirations/good.txt pour utiliser comme bonnes exemples de sites. 
+Visite les liens dans inspirations/bad.txt pour voirs des exemples de styles à éviter. 
+
+
+Les sites web devraient êtres bilingues avec le francais par défaut avec un toggle pour l'anglais. 
+
+cré les site webs dans leur propres folders pour les garder séparer des données primaires. 
+Example: 
+/sites/version_a
+/sites/version_b
+/sites/version_c
+
+Si l'index.html doit etre à la racine du projet, il pourrait pointer vers les prototypes du site. 
