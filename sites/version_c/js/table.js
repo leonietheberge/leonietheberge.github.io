@@ -109,7 +109,7 @@ export function createTable(section, { announce = () => {} } = {}) {
   }
   const syncWord = () => { const w = headEl.querySelector('[data-word]'); if (w) w.textContent = t(mode === 'ordre' ? c.ordre : c.desordre); };
   function renderTools() {
-    const chip = (f, label) => `<button type="button" class="pill chip" data-act="filter" data-f="${f}">${label}<sup>${count(f)}</sup></button>`;
+    const chip = (f, label) => `<button type="button" class="pill chip" data-act="filter" data-f="${f}">${label} <sup>${count(f)}</sup></button>`;
     toolsEl.innerHTML = `
       <div class="switch" role="group" aria-label="${te(c.layout)}">
         <button type="button" data-act="mode" data-mode="ordre">${te(c.Ordre)}</button>
@@ -142,6 +142,7 @@ export function createTable(section, { announce = () => {} } = {}) {
         it.el.querySelector('.print-meta').textContent = it.meta();
       }
     }
+    tableEl.setAttribute('role', 'group');
     tableEl.setAttribute('aria-label', t(c.tableLabel));
     renderHead();
     renderTools();
@@ -154,7 +155,9 @@ export function createTable(section, { announce = () => {} } = {}) {
     const vh = window.innerHeight;
     const n = visible().length;
     // sur petit écran la table reste plus basse que la fenêtre : on peut toujours faire défiler la page
-    const H = W < 700 ? clamp(vh * 0.68, 400, 600) : n > 40 ? clamp(vh * 1.04, 640, 1080) : clamp(vh * 0.84, 520, 900);
+    let H = W < 700 ? clamp(vh * 0.68, 400, 600) : n > 40 ? clamp(vh * 1.04, 640, 1080) : clamp(vh * 0.84, 520, 900);
+    // au doigt, un tirage touché ne fait pas défiler la page : la table laisse toujours une marge pour en sortir
+    if (matchMedia('(pointer: coarse)').matches) H = Math.min(H, Math.max(280, vh * 0.72));
     return { W, H: Math.round(H) };
   }
   function layoutPile({ animate = false } = {}) {

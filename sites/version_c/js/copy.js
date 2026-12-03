@@ -24,7 +24,6 @@ export const c = {
   },
 
   hello: { fr: 'Bonjour, c’est', en: 'Hello, I’m' },
-  rolesLabel: { fr: 'Ce que je fais', en: 'What I do' },
   drawPrompt: { fr: 'Tracez une ligne, pour voir.', en: 'Go on, draw a line.' },
   canvasLabel: { fr: 'Zone de dessin libre', en: 'Free drawing area' },
   draw: { fr: 'Dessiner', en: 'Draw' },
@@ -59,7 +58,6 @@ export const c = {
     en: 'Keyboard: Tab to browse, Enter to open, arrow keys to move.',
   },
   tableLabel: { fr: 'Projets et œuvres', en: 'Projects and artworks' },
-  work: { fr: 'Œuvre', en: 'Artwork' },
 
   aboutA: { fr: 'Bonjour,', en: 'Hello,' },
   aboutB: { fr: 'enchantée.', en: 'lovely to meet you.' },

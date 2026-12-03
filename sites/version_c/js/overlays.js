@@ -6,7 +6,7 @@
  *  - La visionneuse des images d'un projet s'ouvre par-dessus la feuille, sans changer de route.
  *  - Pendant qu'un panneau est ouvert, le reste de la page est `inert` : le focus y reste.
  */
-import { content, t, te, esc, ui, asset, imgTag, neighbour, coverOf, projectMeta, workLine, allWorks, disciplineLabel } from '../../shared/js/lt.js';
+import { content, t, te, esc, ui, asset, imgTag, neighbour, coverOf, projectMeta, workLine, allWorks, disciplineLabel, otherLang } from '../../shared/js/lt.js';
 import { c } from './copy.js';
 import { D } from './doodles.js';
 
@@ -73,6 +73,7 @@ export function createOverlays({ go, closeRoute }) {
       <div class="sheet-top">
         <span class="tag">${esc(disciplineLabel(p.discipline, true))}</span>
         <span class="tag tag--ghost">${esc(p.year)}</span>
+        <button type="button" class="pill pill--ink sheet-lang" data-act="lang" lang="${otherLang()}" aria-label="${te(ui.switchLang)}">${otherLang().toUpperCase()}</button>
         <button type="button" class="pill sheet-close" data-act="close-sheet">${te(ui.close)}${D.close()}</button>
       </div>
       <div class="sheet-content">
@@ -298,11 +299,12 @@ export function createOverlays({ go, closeRoute }) {
       if (project) {
         const y = sheetEl.scrollTop, x = sheetEl.querySelector('.strip')?.scrollLeft ?? 0;
         const hadFocus = sheetEl.contains(document.activeElement);
+        const onLang = hadFocus && document.activeElement.dataset.act === 'lang';
         renderSheet();
         sheetEl.scrollTop = y;
         const strip = sheetEl.querySelector('.strip');
         if (strip) strip.scrollLeft = x;
-        if (hadFocus) sheetEl.querySelector('.sheet-close').focus({ preventScroll: true });
+        if (hadFocus) sheetEl.querySelector(onLang ? '.sheet-lang' : '.sheet-close').focus({ preventScroll: true });
       }
       if (lb) renderLightbox();
     },

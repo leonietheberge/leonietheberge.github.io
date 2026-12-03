@@ -172,11 +172,27 @@ function setDrawMode(on) {
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && scribble.touchMode) setDrawMode(false); }, { threshold: 0.15 }).observe(hero);
 
 /* --- les blocs L et T du monogramme : on les déplace, on les lance, on les fait pivoter --- */
-const wide = () => hero.clientWidth >= 700;
 const blocks = [
-  { el: $('.block-l'), label: c.blockL, pose: () => (wide() ? [0.715, 0.235, -9] : [0.27, 0.565, -9]) },
-  { el: $('.block-t'), label: c.blockT, pose: () => (wide() ? [0.845, 0.385, 11] : [0.5, 0.655, 11]) },
+  { el: $('.block-l'), label: c.blockL },
+  { el: $('.block-t'), label: c.blockT },
 ];
+/** Pose de départ [x, y, rotation] du centre de chaque bloc : à droite du prénom s'il y a la place, sinon sous l'invite. */
+function blockPoses() {
+  const hr = hero.getBoundingClientRect();
+  const bh = blocks[0].el.offsetHeight;
+  const line = $('.wordmark span');
+  const lb = line.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(line);
+  const x1 = range.getBoundingClientRect().right - hr.left;
+  const free = hr.width - x1 - parseFloat(getComputedStyle(hero).paddingRight);
+  if (free > bh * 1.9) {
+    const top = lb.top - hr.top;
+    return [[x1 + free * 0.44, top + lb.height * 0.2, -9], [x1 + free * 0.735, top + lb.height * 0.875, 11]];
+  }
+  const tb = $('.hero-tools').getBoundingClientRect().bottom - hr.top;
+  return [[hr.width * 0.27, tb + bh * 1.3, -9], [hr.width * 0.5, tb + bh * 2.1, 11]];
+}
 let heroSize = { w: 0, h: 0 };
 for (const b of blocks) {
   b.mover = new Mover(b.el, { container: hero, maxR: 1e6, overhang: 0.25 });
@@ -191,13 +207,15 @@ for (const b of blocks) {
 function placeBlocks({ intro = false } = {}) {
   const W = hero.clientWidth, H = hero.clientHeight;
   if (!W || !H) return;
+  const poses = blocks.every((b) => b.placed) ? null : blockPoses();
   blocks.forEach((b, i) => {
     const w = b.el.offsetWidth, h = b.el.offsetHeight;
-    let fx, fy, r = b.mover.r;
-    if (heroSize.w && b.placed) { fx = (b.mover.x + w / 2) / heroSize.w; fy = (b.mover.y + h / 2) / heroSize.h; }
-    else [fx, fy, r] = b.pose();
+    let cx, cy, r = b.mover.r;
+    // déjà placé : on garde sa position relative dans le héro (redimensionnement)
+    if (heroSize.w && b.placed) { cx = ((b.mover.x + w / 2) / heroSize.w) * W; cy = ((b.mover.y + h / 2) / heroSize.h) * H; }
+    else [cx, cy, r] = poses[i];
     b.placed = true;
-    const x = fx * W - w / 2, y = fy * H - h / 2;
+    const x = cx - w / 2, y = cy - h / 2;
     if (intro && !reduced()) {
       b.mover.place(x, -h * 1.6, r - 50);
       b.mover.moveTo(x, y, r, { duration: 950, delay: 250 + i * 140 });
@@ -359,4 +377,3 @@ requestAnimationFrame(() => {
   // un premier trait se dessine tout seul : l'invitation est lancée
   if (!current && scrollY < 80) setTimeout(() => { if (!scribble.count()) scribble.seed(seedPose()); }, reduced() ? 0 : 700);
 });
-root.classList.add('is-ready');
