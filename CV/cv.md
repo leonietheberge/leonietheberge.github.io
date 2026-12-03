@@ -34,7 +34,7 @@
 
 ## CV complet (PDF)
 
-Encore hébergé par Wix : <https://27e91818-34e7-4403-a535-0341ae0e8c45.filesusr.com/ugd/27ae81_75b9d4a4ba004d658974e0b7c4b31583.pdf>
+`CV/cv-leonie-theberge.pdf` (version de décembre 2022), copié depuis Wix : <https://27e91818-34e7-4403-a535-0341ae0e8c45.filesusr.com/ugd/27ae81_75b9d4a4ba004d658974e0b7c4b31583.pdf>
 
 ## À valider
 
